@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux anniversaire Maman ♡</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#fff8eb,#f3d8d5);color:#75443f;font-family:Georgia,serif;text-align:center} main{width:min(100%,560px);padding:clamp(22px,6vw,48px);background:#fffaf4ee;border:1px solid #fff;border-radius:28px;box-shadow:0 20px 70px #945a5020} .eyebrow{font:11px system-ui;letter-spacing:3px;color:#946e54} h1{font-size:clamp(32px,7vw,50px);font-weight:normal;margin:16px 0} p{line-height:1.75} .gift{font-size:78px;display:inline-block;animation:float 3s ease-in-out infinite} @keyframes float{50%{transform:translateY(-9px) rotate(4deg)}} button{border:0;border-radius:99px;background:#a65d59;color:white;padding:16px 25px;font:600 15px system-ui;cursor:pointer;box-shadow:0 7px 20px #a65d5933} button:hover{background:#894642} button:focus-visible{outline:3px solid #75443f;outline-offset:4px} #surprise:not([hidden]){animation:appear .65s ease both} @keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}} .ticket{border:1px solid #d5b79e;border-radius:18px;background:#fff4e5;overflow:hidden;text-align:left;margin:24px 0}.ticket header{background:#75443f;color:white;padding:18px;display:flex;justify-content:space-between;font:600 13px system-ui;letter-spacing:2px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:24px}.fields small{display:block;color:#946e54;font:11px system-ui;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}.fields strong{font-size:19px}.stub{border-top:2px dashed #d5b79e;padding:18px;text-align:center;font-size:14px}.barcode{height:30px;width:65%;margin:12px auto;background:repeating-linear-gradient(90deg,#75443f 0 2px,transparent 2px 5px,#75443f 5px 9px,transparent 9px 13px)} footer{font:10px system-ui;letter-spacing:2px;color:#946e54;margin-top:30px} .confetti{position:fixed;top:-20px;pointer-events:none;z-index:10;animation:fall var(--duration) linear forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(650deg);opacity:0}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.confetti{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">UNE JOURNÉE TRÈS SPÉCIALE</div>
+<div id="intro">
+<div class="gift" aria-hidden="true">🎁</div>
+<h1>Joyeux anniversaire Maman ♡</h1>
+<p>Aujourd’hui, j’avais envie de t’offrir bien plus qu’un simple cadeau. Un souvenir, une aventure et de nouveaux moments à vivre.</p>
+<p>J’ai préparé une petite surprise rien que pour toi...</p>
+<button id="reveal" type="button">Découvrir ma surprise ✨</button>
+</div>
+<section id="surprise" hidden>
+<h1 id="surprise-title" tabindex="-1">Prépare ta valise !</h1>
+<p>Cette année, je t’offre un voyage vers une destination mystérieuse. Oui, ton billet est déjà réservé !</p>
+<div class="ticket">
+<header><span>BOARDING PASS</span><span aria-hidden="true">✈</span></header>
+<div class="fields">
+<div><small>Passagère</small><strong>Maman ♡</strong></div>
+<div><small>Destination</small><strong>Mystère</strong></div>
+<div><small>Date de départ</small><strong>À découvrir</strong></div>
+<div><small>Statut</small><strong>Réservé ✓</strong></div>
+</div>
+<div class="stub">Billet surprise · Souvenir symbolique<div class="barcode" aria-hidden="true"></div>Destination : secret bien gardé</div>
+</div>
+<p>Merci d’être toujours là pour moi. Je te souhaite tout le bonheur du monde. J’ai tellement hâte que tu découvres cette surprise !</p>
+<p><strong>Je t’aime, Maman. ❤️</strong><br>Ta fille qui t’aime.</p>
+<button id="replay" type="button">Rejouer la surprise</button>
+</section>
+<footer>FAIT AVEC TOUT MON AMOUR ♡</footer>
+</main>
+<script>
+const intro = document.getElementById('intro');
+const surprise = document.getElementById('surprise');
+function confetti(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const colors=['#dca8a2','#d5aa62','#a65d59','#f5d6b3'];
+ for(let i=0;i<80;i++){
+  const piece=document.createElement('span');
+  piece.className='confetti';piece.setAttribute('aria-hidden','true');
+  piece.style.left=Math.random()*100+'vw';
+  piece.style.width=(5+Math.random()*7)+'px';piece.style.height=(7+Math.random()*8)+'px';
+  piece.style.background=colors[i%colors.length];
+  piece.style.setProperty('--duration',(2+Math.random()*2)+'s');
+  piece.style.setProperty('--drift',(Math.random()*180-90)+'px');
+  document.body.appendChild(piece);setTimeout(()=>piece.remove(),4200);
+ }
+}
+document.getElementById('reveal').addEventListener('click',()=>{
+ intro.hidden=true;surprise.hidden=false;document.getElementById('surprise-title').focus();confetti();
+});
+document.getElementById('replay').addEventListener('click',()=>{
+ surprise.hidden=true;intro.hidden=false;document.getElementById('reveal').focus();
+});
+</script>
+</body>
+</html>
